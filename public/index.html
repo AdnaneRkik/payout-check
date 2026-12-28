@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payout Check: why Stripe, the bank and QuickBooks do not match | Adnane R. Automations</title>
+  <meta name="description" content="Finds every difference between Stripe payouts, the bank and the books, says why it is there, and fixes it only after a person approves. Demo with made-up data." />
+  <link rel="canonical" href="https://adnaneautomations.com/demos/payout-check/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="demo.css?v=1" />
+  <style>
+    .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } .nums div { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; } .nums b { display: block; font: 600 1.4rem/1.25 var(--head); font-variant-numeric: tabular-nums; } .nums span { color: var(--ink-soft); font-size: .9rem; } .nums .is-off { background: var(--bad-soft); border-color: transparent; } .nums .is-off b { color: var(--bad); } .nums .is-ok { background: var(--ok-soft); border-color: transparent; } .nums .is-ok b { color: var(--ok); }
+    @media (max-width: 760px) { .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nums b { font-size: 1.15rem; } }
+    .f { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 12px; } .f h3 { font-size: 1.02rem; line-height: 1.3; } .f p { margin: 6px 0 0; color: var(--ink-soft); font-size: .95rem; } .f__top { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; } .f__top > div { min-width: 0; overflow-wrap: anywhere; } .f__top .btn { flex: none; } .f.is-done { background: var(--ok-soft); border-color: transparent; }
+    @media (max-width: 560px) { .f__top { flex-direction: column; } }
+    .f details { margin-top: 10px; } .f summary { cursor: pointer; color: var(--accent-deep); font-size: .93rem; } .src { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; font-size: .9rem; } .src > div { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; } .is-done .src > div { background: var(--surface); } .src h4 { margin: 0 0 6px; font: 700 .9rem/1.3 var(--body); } .src dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; } .src dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; } .src .t { border-top: 1px solid var(--line); padding-top: 3px; margin-top: 3px; font-weight: 700; } @media (max-width: 760px) { .src { grid-template-columns: minmax(0, 1fr); } }
+    select { font: inherit; font-size: .95rem; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); max-width: 100%; } .pick { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 10px; font-size: .93rem; }
+    .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; } figure { margin: 0 0 18px; } figcaption { color: var(--ink-faint); font-size: .9rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><a class="top__back" href="https://adnaneautomations.com/#demos">← All demos</a></div></header>
+  <main class="page">
+    <span class="tag">Demo with made-up data</span>
+    <h1>Payout Check</h1>
+    <p class="lead">Ottermere Candles sells online and gets its money from Stripe. At the end of November the books and the bank do not agree. This finds each difference, says why it is there, and changes nothing until you approve.</p>
+
+    <section class="panel" aria-live="polite"><h2>November 2026</h2><div class="nums" id="nums"></div><p class="muted" id="size" style="margin:14px 0 0"></p></section>
+
+    <section class="panel">
+      <div class="f__top"><div><h2 id="count" style="margin:0"></h2></div><button class="btn btn--main" id="all" type="button">Approve the clear ones</button></div>
+      <div id="list"></div>
+      <h3 style="font-size:1.02rem;margin:24px 0 0">Not mistakes, only a matter of days</h3><ul class="plain" id="timing"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Hide a mistake yourself</h2>
+      <p class="muted" style="margin-top:0">This takes the correct books, puts one mistake in and checks again. The rules see only the three lists, not what you chose.</p>
+      <div class="row"><select id="kind" aria-label="Mistake"></select><select id="where" aria-label="Payout"></select><button class="btn" id="hide" type="button">Hide it and check</button></div>
+      <div id="result" aria-live="polite"></div>
+    </section>
+
+    <!-- quickbooks -->
+
+    <section class="panel"><h2>How it was tested</h2><ul class="plain" id="tests"></ul></section>
+
+    <section class="panel">
+      <h2>What this demo does not show</h2>
+      <ul class="plain">
+        <li>The shop, its customers and all amounts are made up. The mistakes are common ones, planted for this demo.</li>
+        <li>On this page the changes stay in your browser, and the AI suggestions were recorded. Nothing is sent to QuickBooks or Stripe.</li>
+        <li>It covers one currency, one bank account and automatic daily payouts. Sales tax, several currencies and closed periods need their own rules.</li>
+        <li>It prepares the work of a bookkeeper. It does not give tax advice.</li>
+      </ul>
+      <p class="row" style="margin:18px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your own books</a><a class="btn" href="https://github.com/AdnaneRkik/payout-check">Read the code</a></p>
+    </section>
+  </main>
+  <footer class="foot">Built by Adnane Rkik. Not affiliated with Intuit, QuickBooks or Stripe.</footer>
+  <script type="module">
+    import { check, apply, usd, total, lines, payouts } from "./check.js"; import { make, plant, MISTAKES, random } from "./month.js";
+    const $ = (id) => document.getElementById(id), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const day = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }), nice = (t) => t.replace(/\d{4}-\d\d-\d\d/g, day);
+    const d = await (await fetch("november.json")).json(), found = check(d).found, chosen = {}, done = new Set(); let books = d.books;
+    for (const f of found) if (f.needsAccount) chosen[f.id] = d.suggestions[f.about].account || "";
+    function box(name, rows, sum, empty) { const b = el("div"), dl = el("dl"); b.append(el("h4", "", name)); if (!rows.length) { b.append(el("p", "", empty || "Nothing")); b.lastChild.style.margin = 0; return b; } for (const [k, v] of rows) dl.append(el("dt", "", k), el("dd", "", v)); if (sum != null) { dl.append(el("dt", "t", "Total"), el("dd", "t", usd(sum))); } b.append(dl); return b; }
+    const entry = (l) => l.map((x) => [x.account || "Account you choose", usd(x.amount)]);
+    function proof(f, all) {
+      const s = el("div", "src"), b = f.bank || (f.payout && all.bank.find((x) => x.amount === f.payout.net && /stripe/i.test(x.text) && x.date >= f.payout.arrives)), e = f.entry;
+      s.append(f.payout ? box(`Stripe, payout for ${day(f.payout.arrives)}`, entry(lines(f.payout)), f.payout.net) : box("Stripe", [], null, "Not a Stripe payment"));
+      s.append(b ? box(`Bank, ${day(b.date)}`, [[b.text, usd(b.amount)]]) : f.kind === "twice" ? box("Bank", [], null, "One payment, for the other entry") : box("Bank", [], null, "No such line"));
+      s.append(e ? box(`Books, ${day(e.date)}`, entry(e.lines), total(e)) : box("Books", [], null, "No entry")); return s;
+    }
+    const plan = (f) => !f.fix ? "" : f.fix.do === "delete" ? `Delete the second entry of ${day(f.entry.date)}.` : f.fix.do === "add" ? `Add ${f.fix.type === "Deposit" ? "the deposit" : "an expense"} on ${day(f.fix.date)}${f.fix.type === "Deposit" ? `: ${entry(f.fix.lines).map((x) => x.join(" ")).join(", ")}` : ""}.` : f.kind === "wrong-month" ? `Move the entry to ${day(f.fix.date)}.` : `Change the entry to: ${entry(f.fix.lines).map((x) => x.join(" ")).join(", ")}.`;
+    function numbers() {
+      const r = check({ ...d, books }), n = $("nums"); n.replaceChildren(); const add = (v, t, c = "") => { const x = el("div", c); x.append(el("b", "", v), el("span", "", t)); n.append(x); };
+      add(usd(r.balance.books), "balance in the books"); add(usd(r.balance.bank), "balance at the bank"); add(usd(r.balance.unexplained), "difference nobody can explain", r.balance.unexplained ? "is-off" : "is-ok"); add(usd(r.sales.books - r.sales.stripe), "sales in the books compared with Stripe", r.sales.books === r.sales.stripe ? "is-ok" : "is-off");
+      const left = found.length - done.size; $("count").textContent = left ? `${left} ${left === 1 ? "thing" : "things"} to approve` : "Everything is approved. The books agree with the bank."; $("all").hidden = !found.some((f) => !done.has(f.id) && ready(f)); return r;
+    }
+    const ready = (f) => f.fix && (!f.needsAccount || chosen[f.id]);
+    function approve(f) { if (!ready(f) || done.has(f.id)) return; books = apply(books, f, chosen[f.id]); done.add(f.id); }
+    function draw() {
+      const open = new Set([...$("list").querySelectorAll("details[open]")].map((x) => x.dataset.id)); $("list").replaceChildren();
+      for (const f of found) {
+        const c = el("div", `f${done.has(f.id) ? " is-done" : ""}`), top = el("div", "f__top"), text = el("div"), s = f.needsAccount && d.suggestions[f.about]; text.append(el("h3", "", nice(f.title)), el("p", "", nice(f.why)));
+        const b = el("button", "btn", done.has(f.id) ? "Approved" : "Approve"); b.type = "button"; b.disabled = done.has(f.id) || !ready(f); b.setAttribute("aria-label", `${b.textContent}: ${f.title}`); b.onclick = () => { approve(f); draw(); numbers(); }; top.append(text, b); c.append(top);
+        if (s) { const p = el("div", "pick"), sel = el("select"); sel.setAttribute("aria-label", `Account for ${f.bank.text}`); sel.append(new Option("Choose an account", "")); for (const a of d.chart) sel.append(new Option(a, a)); sel.value = chosen[f.id]; sel.disabled = done.has(f.id); sel.onchange = () => { chosen[f.id] = sel.value; b.disabled = !sel.value; numbers(); }; p.append(sel, el("span", "pill", s.account ? (s.by === "ai" ? "Suggested by AI" : "Known payee") : "A person decides"), el("span", "muted", s.why)); c.append(p); } else c.append(el("p", "", plan(f)));
+        const det = el("details"); det.dataset.id = f.id; det.open = open.has(f.id); det.append(el("summary", "", "Show the proof"), proof(f, d)); c.append(det); $("list").append(c);
+      }
+    }
+    $("all").onclick = () => { for (const f of found) approve(f); draw(); numbers(); }; draw(); const first = numbers();
+    for (const t of first.timing) $("timing").append(el("li", "", `${nice(t.what)}${t.payout ? "" : `: ${usd(Math.abs(t.amount))}`} (${day(t.date)})`));
+    $("size").textContent = `Compared: ${d.stripe.length} rows from Stripe, ${d.bank.length} bank lines and ${d.books.length} entries in the books.`;
+    // Hide a mistake
+    const NAMES = { "net-as-sales": "Book the payout as sales, without the fees", "fees": "Forget the Stripe fees", "refund": "Forget a refund", "chargeback": "Forget a chargeback", "typo": "Swap two digits", "missing": "Leave the payout out", "twice": "Enter the payout twice", "wrong-month": "Date it in the month before" }, clean = make(20), deposits = clean.books.filter((e) => e.type === "Deposit");
+    for (const [k, v] of Object.entries(NAMES)) $("kind").append(new Option(v, k));
+    const places = () => { const was = $("where").value; $("where").replaceChildren(); for (const e of deposits) if (plant(clean, $("kind").value, e.id, random(1))) $("where").append(new Option(`${day(e.date)}, ${usd(total(e))}`, e.id)); if ([...$("where").options].some((o) => o.value === was)) $("where").value = was; else $("where").selectedIndex = Math.min(6, $("where").options.length - 1); }; $("kind").onchange = places; places();
+    $("hide").onclick = () => { const x = plant(clean, $("kind").value, $("where").value, random(Date.now())), r = check(x), out = $("result"); out.replaceChildren(); if (!r.found.length) out.append(el("p", "note note--bad", "Not found. Please tell me about it.")); for (const f of r.found) { const c = el("div", "f"); c.append(el("h3", "", nice(f.title)), el("p", "", nice(f.why)), el("p", "", plan(f)), proof(f, x)); out.append(c); } };
+    const T = $("tests"), li = (t) => T.append(el("li", "", t)); li("2,000 made-up months with up to 8 planted mistakes each, 7,567 in total. The rules found all of them, with no false alarm. They were written for these eight kinds of mistakes, so a new kind can still surprise them.");
+    const sc = d.score; if (sc.first) li(`AI suggestions: ${sc.first.right} of ${sc.first.of} bank texts right, ${sc.first.asked} passed to a person without need, ${sc.first.wrong} with a wrong account.${sc.fresh ? ` On ${sc.fresh.of} texts kept aside until the end: ${sc.fresh.right} right, ${sc.fresh.asked} passed on, ${sc.fresh.wrong} wrong.` : ""}`);
+    li("AI only suggests an account. Amounts, matches and explanations come from fixed rules.");
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+# Payout Check
+
+Stripe pays out sales minus fees, refunds and chargebacks, so the money at the bank never equals the sales. This compares Stripe's payout report, the bank statement and the books in QuickBooks Online, says why they differ, and fixes the books after a person approves. Plain Node, no packages to install.
+
+This is a demo. Ottermere Candles and all its data are made up, and the books are in a QuickBooks test company. [Try it in the browser](https://adnaneautomations.com/demos/payout-check/).
+
+## What it finds
+- Payouts booked as sales, so the fees and part of the sales are missing. The bank balance is right in this case, and that is why it stays hidden
+- Fees, refunds and chargebacks that nobody entered
+- Payouts that are missing, entered twice, in the wrong month or with two digits swapped
+- Payments at the bank that are not in the books, and payments in the books twice
+- Payouts that never reached the bank
+
+Payouts on their way and checks that are not cashed yet are listed separately. They are not mistakes.
+
+## How it works
+1. Fixed rules pair the three lists one to one: the same amount first, then the closest date, then parts of a payout ([lib/check.js](lib/check.js)). All amounts are whole cents.
+2. Each difference gets a reason, the proof from all three sides and one exact fix.
+3. For a payment nobody entered, a rule looks at earlier payments to the same payee. If there are none, AI suggests an account and says which words it relied on. Cash, transfers and amounts from $1,000 always go to a person.
+4. A person approves. Only then something is written.
+5. After writing, the books are read again from QuickBooks and the whole check runs once more.
+
+AI never sees or changes an amount in the books. It reads one bank text at a time.
+
+## Safe writing to QuickBooks
+- The same fix sent twice counts once, because each write has a request id.
+- An entry that somebody changed after the check is not overwritten. QuickBooks refuses the old version number of a change. It does accept an old one for a delete, so the entry is read once more right before.
+- If the same write arrives while the first one is still running, QuickBooks answers with error 425. The code waits and asks again.
+- `node quickbooks/safety.mjs` proves these rules in the test company with an entry of its own.
+- The old state of each changed or deleted entry is kept in the log of the run.
+- The connection is allowed to use accounting data only, and the code only knows the address for test companies.
+
+## How it was tested
+- `npm test`: 200 correct months without a single report, each kind of mistake alone, repeated fixes, and two payouts of the same amount.
+- `npm run stress`: 2,000 made-up months with up to 8 mistakes each, 7,567 in total. All found, no false alarm, and all balances agree after the fixes. The rules were written for these kinds of mistakes, so this shows that they do not get in each other's way. It does not show that they know every mistake.
+<!-- ai -->
+<!-- end -->
+
+## Run it
+The check and the tests need nothing but Node 22 or newer:
+```
+npm test
+node data/november.mjs                 the month of the demo and everything found in it
+```
+For QuickBooks you need a free Intuit developer account. Put `client_id` and `client_secret` (development keys) into `~/.payout-check-quickbooks.json` and allow the redirect address `http://localhost:8799/callback`.
+```
+node quickbooks/connect.mjs            sign in once and choose the test company
+node quickbooks/load.mjs               puts the books of November into it, mistakes included
+node quickbooks/run.mjs                checks, changes nothing
+node quickbooks/run.mjs approve all    carries out the clear fixes and checks again
+```
+
+## Limits
+- One currency, one bank account, automatic daily payouts. Sales tax, several currencies and closed periods need their own rules.
+- Stripe rows and bank lines come from files with made-up data. The columns follow Stripe's [payout reconciliation report](https://docs.stripe.com/reports/payout-reconciliation).
+- It prepares the work of a bookkeeper. It does not give tax advice.

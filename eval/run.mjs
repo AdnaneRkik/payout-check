@@ -1,0 +1,9 @@
+// Asks for the account of each test line and compares with the answer written beforehand. Usage: CF_ACCOUNT= CF_TOKEN= node eval/run.mjs first|new
+import { mkdirSync, writeFileSync } from "node:fs"; import { LINES, NEW_LINES } from "./lines.mjs"; import { suggest, PERSON } from "../lib/suggest.js"; import { NOVEMBER } from "../data/november.mjs";
+const { CF_ACCOUNT, CF_TOKEN } = process.env, set = process.argv[2] || "first"; if (!CF_TOKEN) { console.error("CF_ACCOUNT and CF_TOKEN are needed"); process.exit(1); }
+export const ai = { run: async (model, body) => { const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/ai/run/${model}`, { method: "POST", headers: { Authorization: `Bearer ${CF_TOKEN}`, "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(60000) }), j = await r.json(); if (!j.success) throw new Error(JSON.stringify(j.errors)); return j.result; } };
+const go = async (l) => { const r = await suggest(l, NOVEMBER.books, ai), said = r.account === PERSON ? "ask" : r.account; return { ...l, said, by: r.by, why: r.why, result: l.right.includes(said) ? "right" : said === "ask" ? "asked without need" : "wrong account" }; };
+const list = set === "demo" ? NOVEMBER.bank.filter((b) => /^b_x/.test(b.id)).map((b) => ({ id: b.id, text: b.text, amount: -b.amount, right: [] })) : set === "new" ? NEW_LINES : LINES, rows = [];
+for (let i = 0; i < list.length; i += 4) rows.push(...await Promise.all(list.slice(i, i + 4).map(go)));
+mkdirSync("eval/runs", { recursive: true }); writeFileSync(`eval/runs/${set}.json`, JSON.stringify(rows, null, 1));
+if (set !== "demo") console.log(set, Object.entries(Object.groupBy(rows, (r) => r.result)).map(([k, v]) => `${k}: ${v.length}`).join(", ")); for (const r of rows.filter((r) => r.result !== "right")) console.log(`${r.text}: ${r.said} (${r.by}) ${r.why}`);
