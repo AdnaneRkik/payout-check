@@ -77,7 +77,7 @@
   </main>
   <footer class="foot">Built by Adnane Rkik. Not affiliated with Intuit, QuickBooks or Stripe.</footer>
   <script type="module">
-    import { check, apply, usd, total, lines, payouts } from "./check.js"; import { make, plant, MISTAKES, random } from "./month.js";
+    import { check, apply, usd, total, lines, payouts } from "./check.js?v=2"; import { make, plant, MISTAKES, random } from "./month.js";
     const $ = (id) => document.getElementById(id), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const day = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }), nice = (t) => t.replace(/\d{4}-\d\d-\d\d/g, day);
     const d = await (await fetch("november.json")).json(), found = check(d).found, chosen = {}, done = new Set(); let books = d.books;
