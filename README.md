@@ -4,6 +4,8 @@ Stripe pays out sales minus fees, refunds and chargebacks, so the money at the b
 
 This is a demo. Ottermere Candles and all its data are made up, and the books are in a QuickBooks test company. [Try it in the browser](https://adnaneautomations.com/demos/payout-check/).
 
+![A corrected deposit in QuickBooks: sales, Stripe fees, and the amount the bank received](public/quickbooks-deposit.png)
+
 ## What it finds
 - Payouts booked as sales, so the fees and part of the sales are missing. The bank balance is right in this case, and that is why it stays hidden
 - Fees, refunds and chargebacks that nobody entered
