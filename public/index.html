@@ -52,8 +52,8 @@
     <section class="panel">
       <h2>The same check inside QuickBooks</h2>
       <p style="margin-top:0">These books were loaded into a QuickBooks Online test company and fixed there through its API on December 29, 2026. The check read the entries back and found the same 15 things.</p>
-      <figure><img class="shot" src="quickbooks-before.png" width="1166" height="804" loading="lazy" alt="Bank register in QuickBooks before the fixes: 35 entries, ending balance $19,142.55" /><figcaption>Before: QuickBooks says $19,142.55. That is $737.63 more than it should be.</figcaption></figure>
-      <figure><img class="shot" src="quickbooks-after.png" width="1166" height="804" loading="lazy" alt="Bank register in QuickBooks after the fixes: 40 entries, ending balance $18,404.92" /><figcaption>After: $18,404.92, the bank balance minus one check for $231.39 that is not cashed yet. The cash withdrawal of November 25 is new.</figcaption></figure>
+      <figure><a href="quickbooks-before.png"><img class="shot" src="quickbooks-before.png" width="1166" height="804" loading="lazy" alt="Bank register in QuickBooks before the fixes: 35 entries, ending balance $19,142.55" /></a><figcaption>Before: QuickBooks says $19,142.55. That is $737.63 more than it should be.</figcaption></figure>
+      <figure><a href="quickbooks-after.png"><img class="shot" src="quickbooks-after.png" width="1166" height="804" loading="lazy" alt="Bank register in QuickBooks after the fixes: 40 entries, ending balance $18,404.92" /></a><figcaption>After: $18,404.92, the bank balance minus one check for $231.39 that is not cashed yet. The cash withdrawal of November 25 is new.</figcaption></figure>
       <ul class="plain">
         <li>First the 13 clear fixes were approved. Two payments stayed open, because the bank text does not say what they were for: a bistro and a cash withdrawal.</li>
         <li>A person chose the accounts for these two. Then the difference was $0.00.</li>
@@ -86,7 +86,7 @@
     const entry = (l) => l.map((x) => [x.account || "Account you choose", usd(x.amount)]);
     function proof(f, all) {
       const s = el("div", "src"), b = f.bank || (f.payout && all.bank.find((x) => x.amount === f.payout.net && /stripe/i.test(x.text) && x.date >= f.payout.arrives)), e = f.entry;
-      s.append(f.payout ? box(`Stripe, payout for ${day(f.payout.arrives)}`, entry(lines(f.payout)), f.payout.net) : box("Stripe", [], null, "Not a Stripe payment"));
+      s.append(f.payout ? box(`Stripe, payout for ${day(f.payout.arrives)}`, entry(lines(f.payout)), f.payout.net) : box("Stripe", [], null, f.kind === "twice" && e?.type === "Deposit" ? "One payout, for the other entry" : "Not a Stripe payment"));
       s.append(b ? box(`Bank, ${day(b.date)}`, [[b.text, usd(b.amount)]]) : f.kind === "twice" ? box("Bank", [], null, "One payment, for the other entry") : box("Bank", [], null, "No such line"));
       s.append(e ? box(`Books, ${day(e.date)}`, entry(e.lines), total(e)) : box("Books", [], null, "No entry")); return s;
     }
@@ -94,7 +94,7 @@
     function numbers() {
       const r = check({ ...d, books }), n = $("nums"); n.replaceChildren(); const add = (v, t, c = "") => { const x = el("div", c); x.append(el("b", "", v), el("span", "", t)); n.append(x); };
       add(usd(r.balance.books), "balance in the books"); add(usd(r.balance.bank), "balance at the bank"); add(usd(r.balance.unexplained), "difference nobody can explain", r.balance.unexplained ? "is-off" : "is-ok"); add(usd(r.sales.books - r.sales.stripe), "sales in the books compared with Stripe", r.sales.books === r.sales.stripe ? "is-ok" : "is-off");
-      const left = found.length - done.size; $("count").textContent = left ? `${left} ${left === 1 ? "thing" : "things"} to approve` : "Everything is approved. The books agree with the bank."; $("all").hidden = !found.some((f) => !done.has(f.id) && ready(f)); return r;
+      const left = found.length - done.size; $("count").textContent = left ? `${left} ${left === 1 ? "thing" : "things"} to approve` : "Everything is approved. The books agree with the bank."; $("all").hidden = !found.some((f) => !done.has(f.id) && ready(f) && !f.person); return r;
     }
     const ready = (f) => f.fix && (!f.needsAccount || chosen[f.id]);
     function approve(f) { if (!ready(f) || done.has(f.id)) return; books = apply(books, f, chosen[f.id]); done.add(f.id); }
@@ -109,7 +109,7 @@
       }
       if (!showAll) { const m = el("button", "btn", `Show the other ${found.length - 5}`); m.type = "button"; m.style.marginTop = "14px"; m.onclick = () => { showAll = true; draw(); }; $("list").append(m); }
     }
-    $("all").onclick = () => { for (const f of found) approve(f); showAll = true; draw(); numbers(); }; draw(); const first = numbers();
+    $("all").onclick = () => { for (const f of found) if (!f.person) approve(f); showAll = true; draw(); numbers(); }; draw(); const first = numbers();
     for (const t of first.timing) $("timing").append(el("li", "", `${nice(t.what)}${t.payout ? "" : `: ${usd(Math.abs(t.amount))}`} (${day(t.date)})`));
     $("size").textContent = `Compared: ${d.stripe.length} rows from Stripe, ${d.bank.length} bank lines and ${d.books.length} entries in the books.`;
     // Hide a mistake
@@ -117,7 +117,7 @@
     for (const [k, v] of Object.entries(NAMES)) $("kind").append(new Option(v, k));
     const places = () => { const was = $("where").value; $("where").replaceChildren(); for (const e of deposits) if (plant(clean, $("kind").value, e.id, random(1))) $("where").append(new Option(`${day(e.date)}, ${usd(total(e))}`, e.id)); if ([...$("where").options].some((o) => o.value === was)) $("where").value = was; else $("where").selectedIndex = Math.min(6, $("where").options.length - 1); }; $("kind").onchange = places; places();
     $("hide").onclick = () => { const x = plant(clean, $("kind").value, $("where").value, random(Date.now())), r = check(x), out = $("result"); out.replaceChildren(); if (!r.found.length) out.append(el("p", "note note--bad", "Not found. Please tell me about it.")); for (const f of r.found) { const c = el("div", "f"); c.append(el("h3", "", nice(f.title)), el("p", "", nice(f.why)), el("p", "", plan(f)), proof(f, x)); out.append(c); } };
-    const T = $("tests"), li = (t) => T.append(el("li", "", t)); li("2,000 made-up months with up to 8 planted mistakes each, 7,567 in total. The rules found all of them, with no false alarm. They were written for these eight kinds of mistakes, so a new kind can still surprise them.");
+    const T = $("tests"), li = (t) => T.append(el("li", "", t)); li("2,000 made-up months with up to 8 planted mistakes each, at most one per entry, 7,567 in total. The rules found all of them, with no false alarm. They were written for these eight kinds of mistakes, so a new kind can still surprise them.");
     const sc = d.score; if (sc.first) li(`AI suggestions: ${sc.first.right} of ${sc.first.of} bank texts right, ${sc.first.asked} passed to a person without need, ${sc.first.wrong} with a wrong account.${sc.fresh ? ` On ${sc.fresh.of} texts kept aside until the end: ${sc.fresh.right} right, ${sc.fresh.asked} passed on, ${sc.fresh.wrong} wrong.` : ""}`);
     li("AI only suggests an account. Amounts, matches and explanations come from fixed rules.");
   </script>

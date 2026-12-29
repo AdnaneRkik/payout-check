@@ -31,8 +31,8 @@ AI never sees or changes an amount in the books. It reads one bank text at a tim
 - The connection is allowed to use accounting data only, and the code only knows the address for test companies.
 
 ## How it was tested
-- `npm test`: 200 correct months without a single report, each kind of mistake alone, repeated fixes, and two payouts of the same amount.
-- `npm run stress`: 2,000 made-up months with up to 8 mistakes each, 7,567 in total. All found, no false alarm, and all balances agree after the fixes. The rules were written for these kinds of mistakes, so this shows that they do not get in each other's way. It does not show that they know every mistake.
+- `npm test`: 200 correct months without a single report, each kind of mistake alone, repeated fixes, and two payouts of the same amount. A deposit with several mistakes, or one that somebody split over other accounts, goes to a person and gets no automatic fix.
+- `npm run stress`: 2,000 made-up months with up to 8 mistakes each, at most one per entry, 7,567 in total. All found, no false alarm, and all balances agree after the fixes. The rules were written for these kinds of mistakes, so this shows that they do not get in each other's way. It does not show that they know every mistake.
 <!-- ai -->
 - AI suggestions, answers written down before: 40 of 40 right, 0 passed to a person without need, 0 with a wrong account. On texts kept aside until the end: 12 of 12 right, 0 passed to a person without need, 0 with a wrong account. The texts are made up for this demo ([eval/lines.mjs](eval/lines.mjs)), so real ones will score differently.
 - In a QuickBooks test company: 15 differences found, the 13 clear ones fixed, the last two after a person chose the account. The difference went from $737.63 to $0.00 ([data/runs](data/runs)).

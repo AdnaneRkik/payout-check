@@ -12,3 +12,14 @@ test("money that is only at one side", () => {
 });
 test("two different payouts of the same amount are not a double entry", () => { const d = make(5), [a, b] = payouts(d.stripe).slice(3, 5), row = (p, net) => ({ ...p.rows[0], gross: net, fee: 0, net, balance_transaction_id: "same" + p.id }), swap = d.stripe.filter((r) => ![a.id, b.id].includes(r.automatic_payout_id)).concat(row(a, 50000), row(b, 50000)), to = (l) => l.map((x) => (x.amount === a.net || x.amount === b.net ? { ...x, amount: 50000 } : x)), books = d.books.map((e) => { const t = e.lines.reduce((n, l) => n + l.amount, 0); return e.type === "Deposit" && (t === a.net || t === b.net) ? { ...e, lines: [{ account: "Sales", amount: 50000 }] } : e; }); assert.deepEqual(check({ ...d, stripe: swap, bank: to(d.bank), books }).found.map((f) => f.title), []); });
 test("a payout dated in the month before is still part of the balance, as in QuickBooks", () => { const d = make(20), e = d.books.find((x) => x.type === "Deposit" && /-0[23]$/.test(x.date)), x = plant(d, "wrong-month", e.id, random(1)), a = check(d), b = check(x); assert.ok(x.books.find((y) => y.id === e.id).date < d.from); assert.equal(b.balance.books, a.balance.books); assert.equal(b.balance.unexplained, 0); assert.notEqual(b.sales.books, b.sales.stripe); });
+test("a deposit that somebody split over other accounts gets no fix", () => {
+  const d = make(5), e = d.books.find((x) => x.type === "Deposit" && !x.other && x.lines.length === 2), cut = 1000, books = d.books.map((x) => (x === e ? { ...x, lines: x.lines.flatMap((l) => (l.account === "Sales" ? [{ ...l, amount: l.amount - cut }, { account: "Shipping income", amount: cut }] : [l])) } : x)), r = check({ ...d, books });
+  assert.equal(r.found.length, 1); assert.ok(r.found[0].person); assert.equal(r.found[0].fix, undefined); assert.match(r.found[0].title, /split in another way/); assert.equal(apply(books, r.found[0]), books);
+});
+test("a deposit with two mistakes is not added a second time", () => {
+  let tried = 0; for (let s = 1; s <= 40; s++) {
+    const d = make(s), P = payouts(d.stripe), e = d.books.find((x) => x.type === "Deposit" && !x.other && x.lines.length === 2 && x.lines.some((l) => l.account === "Stripe fees") && P.some((p) => p.net === x.lines.reduce((n, l) => n + l.amount, 0))); if (!e) continue; tried++;
+    const wrong = { ...e, lines: [{ account: "Sales", amount: e.lines.find((l) => l.account === "Sales").amount + 4321 }] }, books = d.books.map((x) => (x === e ? wrong : x)), r = check({ ...d, books });
+    assert.ok(r.found.length > 0); let after = books; for (const f of r.found) if (!f.person) after = apply(after, f); assert.equal(after.length, books.length, `month ${s}: ${r.found.map((f) => f.title)}`);
+  } assert.ok(tried > 10);
+});
