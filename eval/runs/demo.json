@@ -1,0 +1,50 @@
+[
+ {
+  "id": "b_x1",
+  "text": "HEARTHLINE BROADBAND 0098",
+  "amount": 6499,
+  "said": "Utilities",
+  "by": "ai",
+  "why": "Broadband refers to internet service."
+ },
+ {
+  "id": "b_x2",
+  "text": "PARCELWAY SHIPPING",
+  "amount": 24118,
+  "said": "Shipping",
+  "by": "rule",
+  "why": "Earlier payments to Parcelway are all booked there."
+ },
+ {
+  "id": "b_x3",
+  "text": "TALLOWBY WAX & WICK TRADE",
+  "amount": 31240,
+  "said": "Materials",
+  "by": "ai",
+  "why": "The text mentions 'WAX & WICK' which are components used to make candles."
+ },
+ {
+  "id": "b_x4",
+  "text": "BRIARMOOR WINTER FAIR STALL 14",
+  "amount": 18000,
+  "said": "Markets and fairs",
+  "by": "ai",
+  "why": "The text mentions a 'WINTER FAIR STALL'."
+ },
+ {
+  "id": "b_x5",
+  "text": "ORLEY BISTRO CARD 5521",
+  "amount": 8630,
+  "said": "ask",
+  "by": "ai",
+  "why": "The text refers to a bistro, which suggests a restaurant and could be a private expense."
+ },
+ {
+  "id": "b_x6",
+  "text": "ATM WITHDRAWAL 0412",
+  "amount": 20000,
+  "said": "ask",
+  "by": "rule",
+  "why": "Cash, checks and transfers do not say what the money was for."
+ }
+]

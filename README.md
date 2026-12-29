@@ -34,6 +34,8 @@ AI never sees or changes an amount in the books. It reads one bank text at a tim
 - `npm test`: 200 correct months without a single report, each kind of mistake alone, repeated fixes, and two payouts of the same amount.
 - `npm run stress`: 2,000 made-up months with up to 8 mistakes each, 7,567 in total. All found, no false alarm, and all balances agree after the fixes. The rules were written for these kinds of mistakes, so this shows that they do not get in each other's way. It does not show that they know every mistake.
 <!-- ai -->
+- AI suggestions, answers written down before: 40 of 40 right, 0 passed to a person without need, 0 with a wrong account. On texts kept aside until the end: 12 of 12 right, 0 passed to a person without need, 0 with a wrong account. The texts are made up for this demo ([eval/lines.mjs](eval/lines.mjs)), so real ones will score differently.
+- In a QuickBooks test company: 15 differences found, the 13 clear ones fixed, the last two after a person chose the account. The difference went from $737.63 to $0.00 ([data/runs](data/runs)).
 <!-- end -->
 
 ## Run it
@@ -49,6 +51,11 @@ node quickbooks/load.mjs               puts the books of November into it, mista
 node quickbooks/run.mjs                checks, changes nothing
 node quickbooks/run.mjs approve all    carries out the clear fixes and checks again
 ```
+
+## What we found on the way
+- **The balance can agree while the books are wrong.** A payout booked as sales hides the fees and refunds, and the bank balance still fits. So sales are compared with Stripe too.
+- **QuickBooks deletes with an outdated version number.** It refuses an outdated change, but not an outdated delete.
+- **An entry in the wrong month does not change the balance at the end.** Our first version left it out, and the total differed from the QuickBooks register by $544.94. Comparing with the register on the screen showed it.
 
 ## Limits
 - One currency, one bank account, automatic daily payouts. Sales tax, several currencies and closed periods need their own rules.

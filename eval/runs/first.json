@@ -1,0 +1,442 @@
+[
+ {
+  "text": "SOYVALE WAX SUPPLIERS 2207",
+  "amount": 41820,
+  "right": [
+   "Materials"
+  ],
+  "said": "Materials",
+  "by": "ai",
+  "why": "The text mentions 'WAX SUPPLIERS' which is a component used to make candles.",
+  "result": "right"
+ },
+ {
+  "text": "WICKHAM COTTON WICKS LTD",
+  "amount": 6480,
+  "right": [
+   "Materials"
+  ],
+  "said": "Materials",
+  "by": "ai",
+  "why": "The text mentions 'WICKS', which are used to make candles.",
+  "result": "right"
+ },
+ {
+  "text": "FRAGRANCE OILS BY MERROW",
+  "amount": 15500,
+  "right": [
+   "Materials"
+  ],
+  "said": "Materials",
+  "by": "ai",
+  "why": "Fragrance oils are a component used to make the candles.",
+  "result": "right"
+ },
+ {
+  "text": "PEWTON GLASS JARS WHOLESALE",
+  "amount": 38950,
+  "right": [
+   "Materials"
+  ],
+  "said": "Materials",
+  "by": "ai",
+  "why": "The text mentions glass jars, which are used to make the candles.",
+  "result": "right"
+ },
+ {
+  "text": "CORRUBOX CARTONS 7781",
+  "amount": 21240,
+  "right": [
+   "Packaging"
+  ],
+  "said": "Packaging",
+  "by": "ai",
+  "why": "The text mentions 'CORRUBOX CARTONS', which are used for packaging products.",
+  "result": "right"
+ },
+ {
+  "text": "LABELSMITH STICKERS ONLINE",
+  "amount": 8810,
+  "right": [
+   "Packaging"
+  ],
+  "said": "Packaging",
+  "by": "ai",
+  "why": "The text mentions stickers, which are used for labeling products.",
+  "result": "right"
+ },
+ {
+  "text": "TISSUE & TAPE DEPOT",
+  "amount": 4135,
+  "right": [
+   "Packaging"
+  ],
+  "said": "Packaging",
+  "by": "ai",
+  "why": "The text mentions tape, which is used for packaging.",
+  "result": "right"
+ },
+ {
+  "text": "QUICKPOST PARCEL LABELS",
+  "amount": 13277,
+  "right": [
+   "Shipping"
+  ],
+  "said": "Shipping",
+  "by": "ai",
+  "why": "The text mentions 'PARCEL LABELS' which are used for sending orders.",
+  "result": "right"
+ },
+ {
+  "text": "HARROW COURIERS NOV INVOICE",
+  "amount": 26400,
+  "right": [
+   "Shipping"
+  ],
+  "said": "Shipping",
+  "by": "ai",
+  "why": "The text mentions 'COURIERS', which refers to sending orders to customers.",
+  "result": "right"
+ },
+ {
+  "text": "SEAGATE FREIGHT CO",
+  "amount": 31090,
+  "right": [
+   "Shipping"
+  ],
+  "said": "Shipping",
+  "by": "ai",
+  "why": "The text contains 'FREIGHT', which refers to the transport of goods.",
+  "result": "right"
+ },
+ {
+  "text": "STOREPILOT.APP SUBSCRIPTION",
+  "amount": 3900,
+  "right": [
+   "Software"
+  ],
+  "said": "Software",
+  "by": "ai",
+  "why": "The text mentions a subscription for an app.",
+  "result": "right"
+ },
+ {
+  "text": "DOMAINHARBOR RENEWAL",
+  "amount": 1899,
+  "right": [
+   "Software"
+  ],
+  "said": "Software",
+  "by": "ai",
+  "why": "DOMAINHARBOR RENEWAL refers to a domain name subscription.",
+  "result": "right"
+ },
+ {
+  "text": "PIXELDESK PRO MONTHLY",
+  "amount": 2400,
+  "right": [
+   "Software"
+  ],
+  "said": "Software",
+  "by": "ai",
+  "why": "The text mentions a monthly subscription for Pixeldesk Pro.",
+  "result": "right"
+ },
+ {
+  "text": "CLOUDNEST HOSTING",
+  "amount": 3150,
+  "right": [
+   "Software"
+  ],
+  "said": "Software",
+  "by": "ai",
+  "why": "Cloudnest Hosting refers to web hosting services.",
+  "result": "right"
+ },
+ {
+  "text": "RIVERTON WATER BOARD",
+  "amount": 5720,
+  "right": [
+   "Utilities"
+  ],
+  "said": "Utilities",
+  "by": "ai",
+  "why": "The text mentions 'WATER BOARD', which relates to water services.",
+  "result": "right"
+ },
+ {
+  "text": "BRIGHTFIBRE INTERNET",
+  "amount": 6999,
+  "right": [
+   "Utilities"
+  ],
+  "said": "Utilities",
+  "by": "ai",
+  "why": "The text mentions 'INTERNET' which is a utility.",
+  "result": "right"
+ },
+ {
+  "text": "VALE GAS & ELECTRIC",
+  "amount": 14305,
+  "right": [
+   "Utilities"
+  ],
+  "said": "Utilities",
+  "by": "ai",
+  "why": "The text mentions 'GAS & ELECTRIC' which are utility services.",
+  "result": "right"
+ },
+ {
+  "text": "STONEBRIDGE BUSINESS INSURANCE",
+  "amount": 11840,
+  "right": [
+   "Insurance"
+  ],
+  "said": "Insurance",
+  "by": "ai",
+  "why": "The text explicitly mentions 'BUSINESS INSURANCE'.",
+  "result": "right"
+ },
+ {
+  "text": "PENHALE TAX ADVISERS",
+  "amount": 24000,
+  "right": [
+   "Accounting fees"
+  ],
+  "said": "Accounting fees",
+  "by": "ai",
+  "why": "The text mentions 'TAX ADVISERS' which relates to professional accounting services.",
+  "result": "right"
+ },
+ {
+  "text": "ADSPRING CAMPAIGN 88213",
+  "amount": 15000,
+  "right": [
+   "Advertising"
+  ],
+  "said": "Advertising",
+  "by": "ai",
+  "why": "The text mentions 'ADSPRING CAMPAIGN', which refers to an advertising campaign.",
+  "result": "right"
+ },
+ {
+  "text": "MARLIN FLYER PRINTERS",
+  "amount": 9600,
+  "right": [
+   "Advertising"
+  ],
+  "said": "Advertising",
+  "by": "ai",
+  "why": "Flyers are used for marketing and promotion.",
+  "result": "right"
+ },
+ {
+  "text": "STUDIO OAKES PRODUCT PHOTOS",
+  "amount": 28000,
+  "right": [
+   "Advertising"
+  ],
+  "said": "Advertising",
+  "by": "ai",
+  "why": "The text mentions 'product photos', which are used for marketing.",
+  "result": "right"
+ },
+ {
+  "text": "DUNMERE CRAFT MARKET STALL FEE",
+  "amount": 7500,
+  "right": [
+   "Markets and fairs"
+  ],
+  "said": "Markets and fairs",
+  "by": "ai",
+  "why": "The text mentions a 'MARKET STALL FEE'.",
+  "result": "right"
+ },
+ {
+  "text": "HOLLYBANK CHRISTMAS FAIR ENTRY",
+  "amount": 12000,
+  "right": [
+   "Markets and fairs"
+  ],
+  "said": "Markets and fairs",
+  "by": "ai",
+  "why": "The text mentions a 'CHRISTMAS FAIR ENTRY'.",
+  "result": "right"
+ },
+ {
+  "text": "CITY PARKING GARAGE 3",
+  "amount": 1400,
+  "right": [
+   "Travel"
+  ],
+  "said": "Travel",
+  "by": "ai",
+  "why": "The text refers to a parking garage, which is a travel expense.",
+  "result": "right"
+ },
+ {
+  "text": "NORTHERN RAIL TICKETS",
+  "amount": 4620,
+  "right": [
+   "Travel"
+  ],
+  "said": "Travel",
+  "by": "ai",
+  "why": "The text mentions 'RAIL TICKETS' which refers to train travel.",
+  "result": "right"
+ },
+ {
+  "text": "PETROLINE FUEL STATION 118",
+  "amount": 5260,
+  "right": [
+   "Travel"
+  ],
+  "said": "Travel",
+  "by": "ai",
+  "why": "The text mentions a fuel station.",
+  "result": "right"
+ },
+ {
+  "text": "KILNWORKS WAX MELTER 10L",
+  "amount": 49900,
+  "right": [
+   "Equipment"
+  ],
+  "said": "Equipment",
+  "by": "ai",
+  "why": "A wax melter is a tool/machine used in the candle-making process.",
+  "result": "right"
+ },
+ {
+  "text": "OFFICEBAY DESK AND CHAIR",
+  "amount": 22900,
+  "right": [
+   "Equipment"
+  ],
+  "said": "Equipment",
+  "by": "ai",
+  "why": "The text mentions a desk and chair, which are furniture items.",
+  "result": "right"
+ },
+ {
+  "text": "MONTHLY ACCOUNT MAINTENANCE FEE",
+  "amount": 1500,
+  "right": [
+   "Bank charges"
+  ],
+  "said": "Bank charges",
+  "by": "ai",
+  "why": "The text mentions a maintenance fee, which is a charge from the bank.",
+  "result": "right"
+ },
+ {
+  "text": "OVERDRAFT FEE",
+  "amount": 3500,
+  "right": [
+   "Bank charges"
+  ],
+  "said": "Bank charges",
+  "by": "ai",
+  "why": "The text mentions an 'OVERDRAFT FEE' which is a fee from the bank.",
+  "result": "right"
+ },
+ {
+  "text": "STATE BUSINESS LICENSE RENEWAL",
+  "amount": 6000,
+  "right": [
+   "Taxes and licenses"
+  ],
+  "said": "Taxes and licenses",
+  "by": "ai",
+  "why": "The text mentions a 'BUSINESS LICENSE RENEWAL'.",
+  "result": "right"
+ },
+ {
+  "text": "THE COPPER SPOON RESTAURANT",
+  "amount": 6450,
+  "right": [
+   "ask"
+  ],
+  "said": "ask",
+  "by": "ai",
+  "why": "The text refers to a restaurant, which could be a private expense.",
+  "result": "right"
+ },
+ {
+  "text": "GREENLEAF GROCERY 0042",
+  "amount": 8712,
+  "right": [
+   "ask"
+  ],
+  "said": "ask",
+  "by": "ai",
+  "why": "The text refers to a grocery store, which could be a private expense or unclear in context.",
+  "result": "right"
+ },
+ {
+  "text": "J PELLING",
+  "amount": 25000,
+  "right": [
+   "ask"
+  ],
+  "said": "ask",
+  "by": "ai",
+  "why": "The text 'J PELLING' is a person's name and does not specify what was purchased.",
+  "result": "right"
+ },
+ {
+  "text": "PAYMENT REF 00418872",
+  "amount": 17500,
+  "right": [
+   "ask"
+  ],
+  "said": "ask",
+  "by": "ai",
+  "why": "The text only contains a payment reference number and does not show what was bought.",
+  "result": "right"
+ },
+ {
+  "text": "MEGAMART ONLINE ORDER 5521",
+  "amount": 11230,
+  "right": [
+   "ask"
+  ],
+  "said": "ask",
+  "by": "ai",
+  "why": "The text does not show what was bought, only the name of the retailer.",
+  "result": "right"
+ },
+ {
+  "text": "ZIPSEND M ORTEGA",
+  "amount": 9000,
+  "right": [
+   "ask"
+  ],
+  "said": "ask",
+  "by": "ai",
+  "why": "The text contains a person's name, Ortega, and does not specify what was purchased.",
+  "result": "right"
+ },
+ {
+  "text": "SUNDRY 11/18",
+  "amount": 4800,
+  "right": [
+   "ask"
+  ],
+  "said": "ask",
+  "by": "ai",
+  "why": "The text 'SUNDRY' does not specify what was purchased.",
+  "result": "right"
+ },
+ {
+  "text": "BELLWEATHER LLC",
+  "amount": 32000,
+  "right": [
+   "ask"
+  ],
+  "said": "ask",
+  "by": "ai",
+  "why": "The text only provides a company name without specifying what was purchased.",
+  "result": "right"
+ }
+]

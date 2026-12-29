@@ -1,0 +1,16 @@
+{
+ "before": {
+  "books": 1840492,
+  "bank": 1863631,
+  "timing": -23139,
+  "unexplained": 0
+ },
+ "after": {
+  "books": 1840492,
+  "bank": 1863631,
+  "timing": -23139,
+  "unexplained": 0
+ },
+ "left": [],
+ "log": []
+}

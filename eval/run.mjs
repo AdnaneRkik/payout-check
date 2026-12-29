@@ -5,5 +5,5 @@ export const ai = { run: async (model, body) => { const r = await fetch(`https:/
 const go = async (l) => { const r = await suggest(l, NOVEMBER.books, ai), said = r.account === PERSON ? "ask" : r.account; return { ...l, said, by: r.by, why: r.why, result: l.right.includes(said) ? "right" : said === "ask" ? "asked without need" : "wrong account" }; };
 const list = set === "demo" ? NOVEMBER.bank.filter((b) => /^b_x/.test(b.id)).map((b) => ({ id: b.id, text: b.text, amount: -b.amount, right: [] })) : set === "new" ? NEW_LINES : LINES, rows = [];
 for (let i = 0; i < list.length; i += 4) rows.push(...await Promise.all(list.slice(i, i + 4).map(go)));
-mkdirSync("eval/runs", { recursive: true }); writeFileSync(`eval/runs/${set}.json`, JSON.stringify(rows, null, 1));
-if (set !== "demo") console.log(set, Object.entries(Object.groupBy(rows, (r) => r.result)).map(([k, v]) => `${k}: ${v.length}`).join(", ")); for (const r of rows.filter((r) => r.result !== "right")) console.log(`${r.text}: ${r.said} (${r.by}) ${r.why}`);
+mkdirSync("eval/runs", { recursive: true }); writeFileSync(`eval/runs/${set}.json`, JSON.stringify(set === "demo" ? rows.map(({ right, result, ...r }) => r) : rows, null, 1));
+if (set !== "demo") console.log(set, Object.entries(Object.groupBy(rows, (r) => r.result)).map(([k, v]) => `${k}: ${v.length}`).join(", ")); if (set !== "demo") for (const r of rows.filter((r) => r.result !== "right")) console.log(`${r.text}: ${r.said} (${r.by}) ${r.why}`);

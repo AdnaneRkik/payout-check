@@ -1,0 +1,51 @@
+{
+ "before": {
+  "books": 1869122,
+  "bank": 1863631,
+  "timing": -23139,
+  "unexplained": 28630
+ },
+ "after": {
+  "books": 1840492,
+  "bank": 1863631,
+  "timing": -23139,
+  "unexplained": 0
+ },
+ "left": [],
+ "log": [
+  {
+   "title": "$86.30 was paid and is not in the books",
+   "did": "add",
+   "after": {
+    "type": "Expense",
+    "date": "2026-11-20",
+    "text": "ORLEY BISTRO CARD 5521",
+    "lines": [
+     {
+      "account": "Travel",
+      "amount": 8630
+     }
+    ]
+   },
+   "ok": true,
+   "seen": true
+  },
+  {
+   "title": "$200.00 was paid and is not in the books",
+   "did": "add",
+   "after": {
+    "type": "Expense",
+    "date": "2026-11-25",
+    "text": "ATM WITHDRAWAL 0412",
+    "lines": [
+     {
+      "account": "Markets and fairs",
+      "amount": 20000
+     }
+    ]
+   },
+   "ok": true,
+   "seen": true
+  }
+ ]
+}

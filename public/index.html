@@ -40,7 +40,18 @@
       <div id="result" aria-live="polite"></div>
     </section>
 
-    <!-- quickbooks -->
+    <section class="panel">
+      <h2>The same check inside QuickBooks</h2>
+      <p style="margin-top:0">These books were loaded into a QuickBooks Online test company and fixed there through its API on December 29, 2026. The check read the entries back and found the same 15 things.</p>
+      <figure><img class="shot" src="quickbooks-before.png" width="1166" height="804" loading="lazy" alt="Bank register in QuickBooks before the fixes: 35 entries, ending balance $19,142.55" /><figcaption>Before: QuickBooks says $19,142.55. That is $737.63 more than it should be.</figcaption></figure>
+      <figure><img class="shot" src="quickbooks-after.png" width="1166" height="804" loading="lazy" alt="Bank register in QuickBooks after the fixes: 40 entries, ending balance $18,404.92" /><figcaption>After: $18,404.92, the bank balance minus one check for $231.39 that is not cashed yet. The cash withdrawal of November 25 is new.</figcaption></figure>
+      <ul class="plain">
+        <li>First the 13 clear fixes were approved. Two payments stayed open, because the bank text does not say what they were for: a bistro and a cash withdrawal.</li>
+        <li>A person chose the accounts for these two. Then the difference was $0.00.</li>
+        <li>A third run found nothing and changed nothing.</li>
+        <li>If somebody edits an entry after the check, the fix for it stops. The same fix sent twice counts once.</li>
+      </ul>
+    </section>
 
     <section class="panel"><h2>How it was tested</h2><ul class="plain" id="tests"></ul></section>
 

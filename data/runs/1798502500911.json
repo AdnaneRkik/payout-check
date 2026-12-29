@@ -1,0 +1,374 @@
+{
+ "note": "The balance before was worked out again after the run, with a corrected rule: an entry dated in the month before belongs to the balance too. QuickBooks showed the same $19,142.55.",
+ "before": {
+  "books": 1914255,
+  "bank": 1863631,
+  "timing": -23139,
+  "unexplained": 73763
+ },
+ "after": {
+  "books": 1869122,
+  "bank": 1863631,
+  "timing": -23139,
+  "unexplained": 28630
+ },
+ "left": [
+  "$86.30 was paid and is not in the books",
+  "$200.00 was paid and is not in the books"
+ ],
+ "log": [
+  {
+   "title": "Stripe fees of $15.36 are hidden in the sales",
+   "did": "change",
+   "before": {
+    "id": "D153",
+    "date": "2026-11-09",
+    "text": "Stripe payout",
+    "type": "Deposit",
+    "lines": [
+     {
+      "account": "Sales",
+      "amount": 43149
+     }
+    ]
+   },
+   "after": {
+    "type": "Deposit",
+    "date": "2026-11-09",
+    "text": "Stripe payout",
+    "lines": [
+     {
+      "account": "Sales",
+      "amount": 44685
+     },
+     {
+      "account": "Stripe fees",
+      "amount": -1536
+     }
+    ]
+   },
+   "ok": true,
+   "seen": true
+  },
+  {
+   "title": "Stripe fees of $17.03 are hidden in the sales",
+   "did": "change",
+   "before": {
+    "id": "D164",
+    "date": "2026-11-17",
+    "text": "Stripe payout",
+    "type": "Deposit",
+    "lines": [
+     {
+      "account": "Sales",
+      "amount": 47672
+     }
+    ]
+   },
+   "after": {
+    "type": "Deposit",
+    "date": "2026-11-17",
+    "text": "Stripe payout",
+    "lines": [
+     {
+      "account": "Sales",
+      "amount": 49375
+     },
+     {
+      "account": "Stripe fees",
+      "amount": -1703
+     }
+    ]
+   },
+   "ok": true,
+   "seen": true
+  },
+  {
+   "title": "A payout of $544.94 is booked in the wrong month",
+   "did": "change",
+   "before": {
+    "id": "D145",
+    "date": "2026-10-31",
+    "text": "Stripe payout",
+    "type": "Deposit",
+    "lines": [
+     {
+      "account": "Sales",
+      "amount": 56370
+     },
+     {
+      "account": "Stripe fees",
+      "amount": -1876
+     }
+    ]
+   },
+   "after": {
+    "type": "Deposit",
+    "date": "2026-11-02",
+    "text": "Stripe payout",
+    "lines": [
+     {
+      "account": "Sales",
+      "amount": 56370
+     },
+     {
+      "account": "Stripe fees",
+      "amount": -1876
+     }
+    ]
+   },
+   "ok": true,
+   "seen": true
+  },
+  {
+   "title": "A chargeback is not in the books, $85.95 with the fee",
+   "did": "change",
+   "before": {
+    "id": "D149",
+    "date": "2026-11-04",
+    "text": "Stripe payout",
+    "type": "Deposit",
+    "lines": [
+     {
+      "account": "Sales",
+      "amount": 131015
+     },
+     {
+      "account": "Stripe fees",
+      "amount": -4520
+     }
+    ]
+   },
+   "after": {
+    "type": "Deposit",
+    "date": "2026-11-04",
+    "text": "Stripe payout",
+    "lines": [
+     {
+      "account": "Sales",
+      "amount": 131015
+     },
+     {
+      "account": "Stripe fees",
+      "amount": -6020
+     },
+     {
+      "account": "Chargebacks",
+      "amount": -7095
+     }
+    ]
+   },
+   "ok": true,
+   "seen": true
+  },
+  {
+   "title": "A refund of $52.00 is not in the books",
+   "did": "change",
+   "before": {
+    "id": "D150",
+    "date": "2026-11-05",
+    "text": "Stripe payout",
+    "type": "Deposit",
+    "lines": [
+     {
+      "account": "Sales",
+      "amount": 62085
+     },
+     {
+      "account": "Stripe fees",
+      "amount": -2071
+     }
+    ]
+   },
+   "after": {
+    "type": "Deposit",
+    "date": "2026-11-05",
+    "text": "Stripe payout",
+    "lines": [
+     {
+      "account": "Sales",
+      "amount": 62085
+     },
+     {
+      "account": "Stripe fees",
+      "amount": -2071
+     },
+     {
+      "account": "Refunds",
+      "amount": -5200
+     }
+    ]
+   },
+   "ok": true,
+   "seen": true
+  },
+  {
+   "title": "Two digits are swapped: $271.80 instead of $217.80",
+   "did": "change",
+   "before": {
+    "id": "D162",
+    "date": "2026-11-16",
+    "text": "Stripe payout",
+    "type": "Deposit",
+    "lines": [
+     {
+      "account": "Sales",
+      "amount": 27180
+     },
+     {
+      "account": "Stripe fees",
+      "amount": -782
+     }
+    ]
+   },
+   "after": {
+    "type": "Deposit",
+    "date": "2026-11-16",
+    "text": "Stripe payout",
+    "lines": [
+     {
+      "account": "Sales",
+      "amount": 21780
+     },
+     {
+      "account": "Stripe fees",
+      "amount": -782
+     }
+    ]
+   },
+   "ok": true,
+   "seen": true
+  },
+  {
+   "title": "A payout of $298.62 is not in the books",
+   "did": "add",
+   "after": {
+    "type": "Deposit",
+    "date": "2026-11-23",
+    "text": "Stripe payout po_05qdhcgkx",
+    "lines": [
+     {
+      "account": "Sales",
+      "amount": 30970
+     },
+     {
+      "account": "Stripe fees",
+      "amount": -1108
+     }
+    ]
+   },
+   "ok": true,
+   "seen": true
+  },
+  {
+   "title": "A payout of $207.17 is in the books twice",
+   "did": "delete",
+   "before": {
+    "id": "D166",
+    "date": "2026-11-18",
+    "text": "Stripe payout",
+    "type": "Deposit",
+    "lines": [
+     {
+      "account": "Sales",
+      "amount": 21490
+     },
+     {
+      "account": "Stripe fees",
+      "amount": -773
+     }
+    ]
+   },
+   "after": null,
+   "ok": true,
+   "seen": true
+  },
+  {
+   "title": "$64.99 was paid and is not in the books",
+   "did": "add",
+   "after": {
+    "type": "Expense",
+    "date": "2026-11-05",
+    "text": "HEARTHLINE BROADBAND 0098",
+    "lines": [
+     {
+      "account": "Utilities",
+      "amount": 6499
+     }
+    ]
+   },
+   "ok": true,
+   "seen": true
+  },
+  {
+   "title": "$241.18 was paid and is not in the books",
+   "did": "add",
+   "after": {
+    "type": "Expense",
+    "date": "2026-11-11",
+    "text": "PARCELWAY SHIPPING",
+    "lines": [
+     {
+      "account": "Shipping",
+      "amount": 24118
+     }
+    ]
+   },
+   "ok": true,
+   "seen": true
+  },
+  {
+   "title": "$312.40 was paid and is not in the books",
+   "did": "add",
+   "after": {
+    "type": "Expense",
+    "date": "2026-11-13",
+    "text": "TALLOWBY WAX & WICK TRADE",
+    "lines": [
+     {
+      "account": "Materials",
+      "amount": 31240
+     }
+    ]
+   },
+   "ok": true,
+   "seen": true
+  },
+  {
+   "title": "$180.00 was paid and is not in the books",
+   "did": "add",
+   "after": {
+    "type": "Expense",
+    "date": "2026-11-19",
+    "text": "BRIARMOOR WINTER FAIR STALL 14",
+    "lines": [
+     {
+      "account": "Markets and fairs",
+      "amount": 18000
+     }
+    ]
+   },
+   "ok": true,
+   "seen": true
+  },
+  {
+   "title": "Glassford Jars: $447.74 is in the books twice",
+   "did": "delete",
+   "before": {
+    "id": "P160",
+    "date": "2026-11-12",
+    "text": "Glassford Jars",
+    "type": "Expense",
+    "lines": [
+     {
+      "account": "Materials",
+      "amount": 44774
+     }
+    ]
+   },
+   "after": null,
+   "ok": true,
+   "seen": true
+  }
+ ]
+}
