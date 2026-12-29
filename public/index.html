@@ -6,8 +6,16 @@
   <title>Payout Check: why Stripe, the bank and QuickBooks do not match | Adnane R. Automations</title>
   <meta name="description" content="Finds every difference between Stripe payouts, the bank and the books, says why it is there, and fixes it only after a person approves. Demo with made-up data." />
   <link rel="canonical" href="https://adnaneautomations.com/demos/payout-check/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://adnaneautomations.com/demos/payout-check/" />
+  <meta property="og:title" content="Payout Check: why Stripe, the bank and QuickBooks do not match" />
+  <meta property="og:description" content="Finds every difference between Stripe payouts, the bank and the books, says why it is there, and fixes it only after a person approves. Demo with made-up data." />
+  <meta property="og:image" content="https://adnaneautomations.com/demos/payout-check/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="demo.css?v=1" />
+  <link rel="stylesheet" href="demo.css?v=3" />
   <style>
     .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } .nums div { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; } .nums b { display: block; font: 600 1.4rem/1.25 var(--head); font-variant-numeric: tabular-nums; } .nums span { color: var(--ink-soft); font-size: .9rem; } .nums .is-off { background: var(--bad-soft); border-color: transparent; } .nums .is-off b { color: var(--bad); } .nums .is-ok { background: var(--ok-soft); border-color: transparent; } .nums .is-ok b { color: var(--ok); }
     @media (max-width: 760px) { .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nums b { font-size: 1.15rem; } }
@@ -19,11 +27,12 @@
   </style>
 </head>
 <body>
-  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><a class="top__back" href="https://adnaneautomations.com/#demos">← All demos</a></div></header>
+  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><span class="top__side"><a class="top__back" href="https://adnaneautomations.com/#demos">← All demos</a><a class="btn btn--main top__ask" href="https://adnaneautomations.com/#contact">Contact me</a></span></div></header>
   <main class="page">
     <span class="tag">Demo with made-up data</span>
     <h1>Payout Check</h1>
     <p class="lead">Ottermere Candles sells online and gets its money from Stripe. At the end of November the books and the bank do not agree. This finds each difference, says why it is there, and changes nothing until you approve.</p>
+    <dl class="facts"><div><dt>Built with</dt><dd>QuickBooks Online API, Stripe data</dd></div><div><dt>Useful when</dt><dd>Stripe, the bank and the books don't agree</dd></div><div><dt>Test result</dt><dd>7,567 hidden mistakes in 2,000 made-up months, all found</dd></div></dl>
 
     <section class="panel" aria-live="polite"><h2>November 2026</h2><div class="nums" id="nums"></div><p class="muted" id="size" style="margin:14px 0 0"></p></section>
 
@@ -89,16 +98,18 @@
     }
     const ready = (f) => f.fix && (!f.needsAccount || chosen[f.id]);
     function approve(f) { if (!ready(f) || done.has(f.id)) return; books = apply(books, f, chosen[f.id]); done.add(f.id); }
+    let showAll = false;
     function draw() {
-      const open = new Set([...$("list").querySelectorAll("details[open]")].map((x) => x.dataset.id)); $("list").replaceChildren();
-      for (const f of found) {
+      const open = $("list").children.length ? new Set([...$("list").querySelectorAll("details[open]")].map((x) => x.dataset.id)) : new Set([found[0].id]); $("list").replaceChildren();
+      for (const f of showAll ? found : found.slice(0, 5)) {
         const c = el("div", `f${done.has(f.id) ? " is-done" : ""}`), top = el("div", "f__top"), text = el("div"), s = f.needsAccount && d.suggestions[f.about]; text.append(el("h3", "", nice(f.title)), el("p", "", nice(f.why)));
         const b = el("button", "btn", done.has(f.id) ? "Approved" : "Approve"); b.type = "button"; b.disabled = done.has(f.id) || !ready(f); b.setAttribute("aria-label", `${b.textContent}: ${f.title}`); b.onclick = () => { approve(f); draw(); numbers(); }; top.append(text, b); c.append(top);
         if (s) { const p = el("div", "pick"), sel = el("select"); sel.setAttribute("aria-label", `Account for ${f.bank.text}`); sel.append(new Option("Choose an account", "")); for (const a of d.chart) sel.append(new Option(a, a)); sel.value = chosen[f.id]; sel.disabled = done.has(f.id); sel.onchange = () => { chosen[f.id] = sel.value; b.disabled = !sel.value; numbers(); }; p.append(sel, el("span", "pill", s.account ? (s.by === "ai" ? "Suggested by AI" : "Known payee") : "A person decides"), el("span", "muted", s.why)); c.append(p); } else c.append(el("p", "", plan(f)));
         const det = el("details"); det.dataset.id = f.id; det.open = open.has(f.id); det.append(el("summary", "", "Show the proof"), proof(f, d)); c.append(det); $("list").append(c);
       }
+      if (!showAll) { const m = el("button", "btn", `Show the other ${found.length - 5}`); m.type = "button"; m.style.marginTop = "14px"; m.onclick = () => { showAll = true; draw(); }; $("list").append(m); }
     }
-    $("all").onclick = () => { for (const f of found) approve(f); draw(); numbers(); }; draw(); const first = numbers();
+    $("all").onclick = () => { for (const f of found) approve(f); showAll = true; draw(); numbers(); }; draw(); const first = numbers();
     for (const t of first.timing) $("timing").append(el("li", "", `${nice(t.what)}${t.payout ? "" : `: ${usd(Math.abs(t.amount))}`} (${day(t.date)})`));
     $("size").textContent = `Compared: ${d.stripe.length} rows from Stripe, ${d.bank.length} bank lines and ${d.books.length} entries in the books.`;
     // Hide a mistake
