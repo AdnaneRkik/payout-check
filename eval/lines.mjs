@@ -1,4 +1,4 @@
-// Bank texts with the right account, written before any AI saw them. All payees are made up. "ask": the text does not show it, so a person has to decide.
+// Bank texts with the right account, written before the AI in the demo saw them. All payees are made up. "ask": the text does not show it, so a person has to decide.
 const l = (text, dollars, ...right) => ({ text, amount: Math.round(dollars * 100), right });
 export const LINES = [
   l("SOYVALE WAX SUPPLIERS 2207", 418.2, "Materials"), l("WICKHAM COTTON WICKS LTD", 64.8, "Materials"), l("FRAGRANCE OILS BY MERROW", 155, "Materials"), l("PEWTON GLASS JARS WHOLESALE", 389.5, "Materials"),
