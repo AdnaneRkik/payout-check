@@ -1,7 +1,7 @@
 {
   "name": "payout-check",
   "version": "1.0.0",
-  "description": "Compares Stripe payouts, the bank and QuickBooks Online, explains each difference and fixes it after a person approves. Demo with made-up data.",
+  "description": "Compares Stripe payouts, the bank and QuickBooks Online, explains each difference and fixes it after a person approves. With sample data.",
   "license": "MIT",
   "private": true,
   "type": "module",

@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Payout Check: why Stripe, the bank and QuickBooks do not match | Adnane R. Automations</title>
-  <meta name="description" content="Finds every difference between Stripe payouts, the bank and the books, says why it is there, and fixes it only after a person approves. Demo with made-up data." />
+  <meta name="description" content="Finds every difference between Stripe payouts, the bank and the books, says why it is there, and fixes it only after a person approves. With sample data." />
   <link rel="canonical" href="https://adnaneautomations.com/demos/payout-check/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://adnaneautomations.com/demos/payout-check/" />
   <meta property="og:title" content="Payout Check: why Stripe, the bank and QuickBooks do not match" />
-  <meta property="og:description" content="Finds every difference between Stripe payouts, the bank and the books, says why it is there, and fixes it only after a person approves. Demo with made-up data." />
+  <meta property="og:description" content="Finds every difference between Stripe payouts, the bank and the books, says why it is there, and fixes it only after a person approves. With sample data." />
   <meta property="og:image" content="https://adnaneautomations.com/demos/payout-check/share.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -27,12 +27,12 @@
   </style>
 </head>
 <body>
-  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><span class="top__side"><a class="top__back" href="https://adnaneautomations.com/#demos">← All demos</a><a class="btn btn--main top__ask" href="https://adnaneautomations.com/#contact">Contact me</a></span></div></header>
+  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><span class="top__side"><a class="top__back" href="https://adnaneautomations.com/work">← All projects</a><a class="btn btn--main top__ask" href="https://adnaneautomations.com/#contact">Contact me</a></span></div></header>
   <main class="page">
-    <span class="tag">Demo with made-up data</span>
+    <span class="tag">Sample data</span>
     <h1>Payout Check</h1>
     <p class="lead">Ottermere Candles sells online and gets its money from Stripe. At the end of November the books and the bank do not agree. This finds each difference, says why it is there, and changes nothing until you approve.</p>
-    <dl class="facts"><div><dt>Built with</dt><dd>QuickBooks Online API, Stripe data</dd></div><div><dt>Useful when</dt><dd>Stripe, the bank and the books don't agree</dd></div><div><dt>Test result</dt><dd>7,567 hidden mistakes in 2,000 made-up months, all found</dd></div></dl>
+    <dl class="facts"><div><dt>Built with</dt><dd>QuickBooks Online API, Stripe data</dd></div><div><dt>Useful when</dt><dd>Stripe, the bank and the books don't agree</dd></div><div><dt>Test result</dt><dd>7,567 hidden mistakes in 2,000 simulated months, all found</dd></div></dl>
 
     <section class="panel" aria-live="polite"><h2>November 2026</h2><div class="nums" id="nums"></div><p class="muted" id="size" style="margin:14px 0 0"></p></section>
 
@@ -66,9 +66,9 @@
     <section class="panel"><h2>How it was tested</h2><ul class="plain" id="tests"></ul></section>
 
     <section class="panel">
-      <h2>What this demo does not show</h2>
+      <h2>What it does not show</h2>
       <ul class="plain">
-        <li>The shop, its customers and all amounts are made up. The mistakes are common ones, planted for this demo.</li>
+        <li>The shop is an example, with sample customers and amounts. The mistakes are common ones, planted for the test.</li>
         <li>On this page the changes stay in your browser, and the AI suggestions were recorded. Nothing is sent to QuickBooks or Stripe.</li>
         <li>It covers one currency, one bank account and automatic daily payouts. Sales tax, several currencies and closed periods need their own rules.</li>
         <li>It prepares the work of a bookkeeper. It does not give tax advice.</li>
@@ -118,7 +118,7 @@
     for (const [k, v] of Object.entries(NAMES)) $("kind").append(new Option(v, k));
     const places = () => { const was = $("where").value; $("where").replaceChildren(); for (const e of deposits) if (plant(clean, $("kind").value, e.id, random(1))) $("where").append(new Option(`${day(e.date)}, ${usd(total(e))}`, e.id)); if ([...$("where").options].some((o) => o.value === was)) $("where").value = was; else $("where").selectedIndex = Math.min(6, $("where").options.length - 1); }; $("kind").onchange = places; places();
     $("hide").onclick = () => { const x = plant(clean, $("kind").value, $("where").value, random(Date.now())), r = check(x), out = $("result"); out.replaceChildren(); if (!r.found.length) out.append(el("p", "note note--bad", "Not found. Please tell me about it.")); for (const f of r.found) { const c = el("div", "f"); c.append(el("h3", "", nice(f.title)), el("p", "", nice(f.why)), el("p", "", plan(f)), proof(f, x)); out.append(c); } };
-    const T = $("tests"), li = (t) => T.append(el("li", "", t)); li("2,000 made-up months with up to 8 planted mistakes each, at most one per entry, 7,567 in total. The rules found all of them, with no false alarm. They were written for these eight kinds of mistakes, so a new kind can still surprise them.");
+    const T = $("tests"), li = (t) => T.append(el("li", "", t)); li("2,000 simulated months with up to 8 planted mistakes each, at most one per entry, 7,567 in total. The rules found all of them, with no false alarm. They were written for these eight kinds of mistakes, so a new kind can still surprise them.");
     const sc = d.score; if (sc.first) li(`AI suggestions: ${sc.first.right} of ${sc.first.of} bank texts right, ${sc.first.asked} passed to a person without need, ${sc.first.wrong} with a wrong account.${sc.fresh ? ` On ${sc.fresh.of} texts kept aside until the end: ${sc.fresh.right} right, ${sc.fresh.asked} passed on, ${sc.fresh.wrong} wrong.` : ""}`);
     li("AI only suggests an account. Amounts, matches and explanations come from fixed rules.");
   </script>
