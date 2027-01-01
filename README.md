@@ -1,5 +1,7 @@
 # Payout Check
 
+[![Tests](https://github.com/AdnaneRkik/payout-check/actions/workflows/tests.yml/badge.svg)](https://github.com/AdnaneRkik/payout-check/actions/workflows/tests.yml)
+
 Stripe pays out sales minus fees, refunds and chargebacks, so the money at the bank never equals the sales. This compares Stripe's payout report, the bank statement and the books in QuickBooks Online, says why they differ, and fixes the books after a person approves. Plain Node, no packages to install.
 
 Ottermere Candles is an example company with sample data, and the books are in a QuickBooks test company. [Try it in the browser](https://adnaneautomations.com/demos/payout-check/).
