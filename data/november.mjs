@@ -1,4 +1,4 @@
-// The month of the demo: correct books of Ottermere Candles (made up), then the mistakes a busy bookkeeper made.
+// The month on the page: correct books of the example company Ottermere Candles, then the mistakes a busy bookkeeper made.
 import { make, plant, random } from "../lib/month.js"; import { total, line, check } from "../lib/check.js";
 const good = make(20), R = random(4), deposits = good.books.filter((e) => e.type === "Deposit"), has = (a) => deposits.filter((e) => line(e, a)), used = new Set(); let d = good;
 const hit = (kind, list, i = 0) => { const e = list.filter((x) => !used.has(x.id))[i], next = plant(d, kind, e.id, R); if (!next) throw new Error(`${kind} cannot be planted there`); d = next; used.add(e.id); };

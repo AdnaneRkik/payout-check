@@ -54,12 +54,15 @@ node quickbooks/run.mjs                checks, changes nothing
 node quickbooks/run.mjs approve all    carries out the clear fixes and checks again
 ```
 
-## What we found on the way
+## What I found on the way
 - **The balance can agree while the books are wrong.** A payout booked as sales hides the fees and refunds, and the bank balance still fits. So sales are compared with Stripe too.
 - **QuickBooks deletes with an outdated version number.** It refuses an outdated change, but not an outdated delete.
-- **An entry in the wrong month does not change the balance at the end.** Our first version left it out, and the total differed from the QuickBooks register by $544.94. Comparing with the register on the screen showed it.
+- **An entry in the wrong month does not change the balance at the end.** My first version left it out, and the total differed from the QuickBooks register by $544.94. Comparing with the register on the screen showed it.
 
 ## Limits
+- Sales count on the day the payout reaches the bank (cash basis). Books on accrual need the date of the sale and a clearing account for Stripe.
+- QuickBooks has its own Stripe connector that imports payouts. This is for books that were typed in by hand and do not match.
 - One currency, one bank account, automatic daily payouts. Sales tax, several currencies and closed periods need their own rules.
 - Stripe rows and bank lines come from files with sample data. The columns follow Stripe's [payout reconciliation report](https://docs.stripe.com/reports/payout-reconciliation).
+- Rows that Stripe calls something this program has no rule for, for example an adjustment, go to a person without a ready fix.
 - It prepares the work of a bookkeeper. It does not give tax advice.

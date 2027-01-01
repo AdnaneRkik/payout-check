@@ -1,4 +1,4 @@
-// Plants several mistakes at once in many made-up months and counts what the check finds. Usage: node scripts/stress.mjs [months]
+// Plants several mistakes at once in many generated months and counts what the check finds. Usage: node scripts/stress.mjs [months]
 import { check, apply } from "../lib/check.js"; import { make, plant, MISTAKES, random } from "../lib/month.js";
 const N = Number(process.argv[2] || 2000), kinds = Object.keys(MISTAKES), by = Object.fromEntries(kinds.map((k) => [k, { planted: 0, found: 0 }])); let extra = 0, clean = 0, balanced = 0; const odd = [];
 for (let s = 1; s <= N; s++) {

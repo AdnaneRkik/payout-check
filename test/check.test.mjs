@@ -23,3 +23,18 @@ test("a deposit with two mistakes is not added a second time", () => {
     assert.ok(r.found.length > 0); let after = books; for (const f of r.found) if (!f.person) after = apply(after, f); assert.equal(after.length, books.length, `month ${s}: ${r.found.map((f) => f.title)}`);
   } assert.ok(tried > 10);
 });
+test("Stripe's own fees, won disputes and unknown rows do not break correct books", () => {
+  const d = make(5), p = payouts(d.stripe)[3], e = d.books.find((x) => x.type === "Deposit" && x.lines.reduce((n, l) => n + l.amount, 0) === p.net), b = d.bank.find((x) => x.amount === p.net);
+  const extra = (category, amount, account) => { const books = d.books.map((x) => { if (x !== e) return x; const same = x.lines.some((l) => l.account === account); return { ...x, lines: same ? x.lines.map((l) => (l.account === account ? { ...l, amount: l.amount + amount } : l)) : [...x.lines, { account, amount }] }; });
+    return check({ ...d, books, bank: d.bank.map((x) => (x === b ? { ...x, amount: x.amount + amount } : x)), stripe: [...d.stripe, { ...p.rows[0], reporting_category: category, gross: amount, fee: 0, net: amount, balance_transaction_id: "extra" }] }); };
+  assert.deepEqual(extra("fee", -600, "Stripe fees").found, []); assert.deepEqual(extra("dispute_reversal", 5200, "Chargebacks").found, []);
+  const other = extra("other_adjustment", -700, "Other").found; assert.equal(other.length, 1); assert.ok(other[0].person); assert.equal(other[0].fix, undefined);
+});
+test("a small bill from Stripe in another account: a person decides, and a fix never removes the line", () => {
+  let tried = 0; for (let s = 1; s <= 40; s++) {
+    const d = make(s), e = d.books.find((x) => x.type === "Deposit" && !x.other && x.lines.some((l) => l.account === "Stripe fees" && l.amount < -700)); if (!e) continue; tried++;
+    const lines = e.lines.flatMap((l) => (l.account === "Stripe fees" ? [{ ...l, amount: l.amount + 600 }, { account: "Software", amount: -600 }] : [l])), put = (date) => d.books.map((x) => (x === e ? { ...x, date, lines } : x));
+    const r = check({ ...d, books: put(e.date) }), f = r.found.filter((x) => x.about === e.id); assert.equal(f.length, 1); assert.ok(f[0].person); assert.equal(f[0].fix, undefined);
+    for (const x of check({ ...d, books: put("2026-10-30") }).found) if (x.fix?.entry === e.id) assert.ok(x.fix.lines.some((l) => l.account === "Software"), `month ${s}`);
+  } assert.ok(tried > 10);
+});
